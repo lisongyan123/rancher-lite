@@ -1,0 +1,7 @@
+Rancher Lite · Windows x64
+双击 Rancher-Lite.exe，浏览器自动打开。关闭控制台或点击“退出”停止本地服务。
+默认使用 KUBECONFIG 或 %USERPROFILE%\.kube\config。仅打开可信配置，exec 登录插件会在本机执行，需自行具备公司要求的认证程序和网络。切换配置不改变 kubectl 当前上下文。
+若无法列举 namespace，直接输入已获授权的名称并刷新。单击名称编辑 YAML。更新要求 get 和 update 权限，预检结果有效期 3 分钟。服务端拒绝修改时可导出 YAML，关闭前请保存草稿。
+本版本使用独立前端，拓扑为资源关系列表，日志每 3 秒读取最近 500 行。只支持导航列出的内置资源。CPU 和内存依赖 Metrics API。
+源码构建：Windows x64，Python 3.12（含 Tk），kubectl.exe 在 PATH，执行 python -m pip install flask waitress PyYAML pyinstaller 后运行 build.ps1。
+来源：Rancher Dashboard shell/utils/units.js（Apache-2.0，见 LICENSE，https://github.com/rancher/dashboard），CodeMirror 5.65.16（MIT，见 CodeMirror-LICENSE），kubectl v1.34.1（Apache-2.0）。独立客户端，非 Rancher 官方发行版。

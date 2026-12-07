@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rancher Lite · 集群工作台</title>
+<link rel="stylesheet" href="codemirror.css"><link rel="stylesheet" href="style.css">
+<header><strong><b>◈</b> Rancher Lite</strong><span>集群上下文</span><select id="ctx" aria-label="集群上下文"></select><button id="pick">导入 kubeconfig</button><button id="exit">退出</button></header>
+<div class="layout"><aside><small>工作负载</small><nav id="nav"></nav></aside>
+<main><section class="controls"><label>命名空间 <input id="ns" list="names" value="default"></label><datalist id="names"></datalist><button id="refresh">刷新</button><label><input type="checkbox" id="auto"> 15 秒刷新</label></section>
+<h1 id="title">容器组</h1><div id="notice" role="status"></div>
+<section id="stats"></section><div id="tools"><input id="search" placeholder="搜索资源名称或标签"><span id="count"></span></div>
+<div id="content"></div></main></div>
+<dialog id="panel"><div class="bar"><strong id="target"></strong><button id="close">关闭</button></div>
+<div id="editorTools"><button id="yaml">YAML</button><button id="log">容器日志</button><button id="download">导出 YAML</button><button id="preview" class="primary">预检并查看差异</button></div>
+<div id="feedback" role="status"></div><div id="editing"><textarea id="source"></textarea></div>
+<div id="logging" hidden><select id="container"></select><input id="filter" placeholder="搜索最近 500 行"><label><input type="checkbox" id="follow" checked> 每 3 秒刷新</label><pre id="logs"></pre></div>
+<div id="review" hidden><pre id="diff"></pre><button id="back">返回编辑</button> <button id="save" class="primary">确认提交</button></div></dialog>
+<script src="codemirror.js"></script><script src="yaml.js"></script><script type="module" src="app.js"></script></html>
